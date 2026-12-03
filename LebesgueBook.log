@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023) (preloaded format=pdflatex 2023.10.5)  3 DEC 2026 10:48
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023) (preloaded format=pdflatex 2023.10.5)  3 DEC 2026 13:54
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -609,7 +609,8 @@ Package: xspace 2014/10/28 v1.13 Space after command names (DPC,MH)
 
 Package index Info: Writing index file LebesgueBook.idx on input line 9.
 
-(./LebesgueBook.aux)
+(./LebesgueBook.aux (./introduction/introduction.aux) (./chapter1/chapter1.aux)
+)
 \openout1 = `LebesgueBook.aux'.
 
 LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 14.
@@ -16018,9 +16019,14 @@ File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 \tf@toc=\write14
 \openout14 = `LebesgueBook.toc'.
 
- [5] [6
+ [5]
+\openout2 = `./introduction/introduction.aux'.
 
-] Section 1 (./LebesgueBook.1)
+ (./introduction/introduction.tex [6
+
+
+] Section 1
+(./LebesgueBook.1)
 \openout3 = `LebesgueBook.1'.
 
 \openout4 = `LebesgueBook.Aend'.
@@ -16033,8 +16039,7 @@ File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 
 \openout8 = `LebesgueBook.Eend'.
 
-
-(./LebesgueBook.eledsec1)
+ (./LebesgueBook.eledsec1)
 \openout9 = `LebesgueBook.eledsec1'.
 
  Section 1R  (./LebesgueBook.1R)
@@ -16049,27 +16054,67 @@ File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 *************************** PAGES ***************************
 [7] [8
 
-] [9] (./LebesgueBook.aux)
-Package rerunfilecheck Info: File `LebesgueBook.out' has not changed.
-(rerunfilecheck)             Checksum: D41D8CD98F00B204E9800998ECF8427E;0.
+] [9])
+\openout2 = `./chapter1/chapter1.aux'.
+
+ (./chapter1/chapter1.tex [10
+
+
+
+
+]
+Chapter 1.
+Section 2 (./LebesgueBook.2) (./LebesgueBook.eledsec2)
+\openout9 = `LebesgueBook.eledsec2'.
+
+ Section 2R 
+(./LebesgueBook.2R) (./LebesgueBook.eledsec2R)
+\openout11 = `LebesgueBook.eledsec2R'.
+
+
+
+*************************** PAGES ***************************
+[11
+\openout3 = `LebesgueBook.2'.
+
+\openout10 = `LebesgueBook.2R'.
+
+] [12
+
+] [13]) (./LebesgueBook.aux (./introduction/introduction.aux)
+(./chapter1/chapter1.aux))
+
+Package rerunfilecheck Warning: File `LebesgueBook.out' has changed.
+(rerunfilecheck)                Rerun to get outlines right
+(rerunfilecheck)                or use package `bookmark'.
+
+Package rerunfilecheck Info: Checksums for `LebesgueBook.out':
+(rerunfilecheck)             Before: 433318EA6322F9027575BC6BDE8E5DB1;194
+(rerunfilecheck)             After:  9A0B230E7F59A111244B5971747A60FB;91.
  ) 
 Here is how much of TeX's memory you used:
- 28683 strings out of 476025
- 493438 string characters out of 5790017
+ 28789 strings out of 476025
+ 496504 string characters out of 5790017
  1880388 words of memory out of 5000000
- 48971 multiletter control sequences out of 15000+600000
- 518190 words of font info for 54 fonts, out of 8000000 for 9000
+ 49041 multiletter control sequences out of 15000+600000
+ 519450 words of font info for 58 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 75i,6n,77p,1016b,559s stack positions out of 10000i,1000n,20000p,200000b,200000s
-</usr/local/texlive/2023/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pfb
-></usr/local/texlive/2023/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb><
-/usr/local/texlive/2023/texmf-dist/fonts/type1/public/amsfonts/cm/cmr12.pfb></u
-sr/local/texlive/2023/texmf-dist/fonts/type1/public/amsfonts/cm/cmr17.pfb></usr
-/local/texlive/2023/texmf-dist/fonts/type1/public/amsfonts/cm/cmsl10.pfb>
-Output written on LebesgueBook.pdf (9 pages, 62109 bytes).
+ 75i,6n,77p,1016b,560s stack positions out of 10000i,1000n,20000p,200000b,200000s
+
+pdfTeX warning (dest): name{chapter.2} has been referenced but does not exist, 
+replaced by a fixed one
+
+</usr/local/texlive/2023/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb><
+/usr/local/texlive/2023/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pfb></
+usr/local/texlive/2023/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></us
+r/local/texlive/2023/texmf-dist/fonts/type1/public/amsfonts/cm/cmr12.pfb></usr/
+local/texlive/2023/texmf-dist/fonts/type1/public/amsfonts/cm/cmr17.pfb></usr/lo
+cal/texlive/2023/texmf-dist/fonts/type1/public/amsfonts/cm/cmsl10.pfb></usr/loc
+al/texlive/2023/texmf-dist/fonts/type1/public/amsfonts/cm/cmti10.pfb>
+Output written on LebesgueBook.pdf (13 pages, 90671 bytes).
 PDF statistics:
- 78 PDF objects out of 1000 (max. 8388607)
- 56 compressed objects within 1 object stream
- 13 named destinations out of 1000 (max. 500000)
- 1 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 117 PDF objects out of 1000 (max. 8388607)
+ 87 compressed objects within 1 object stream
+ 19 named destinations out of 1000 (max. 500000)
+ 17 words of extra memory for PDF output out of 10000 (max. 10000000)
 
