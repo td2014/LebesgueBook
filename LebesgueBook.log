@@ -1,6 +1,7 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023) (preloaded format=pdflatex 2023.10.5)  4 DEC 2026 11:29
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023) (preloaded format=pdflatex 2023.10.5)  4 DEC 2026 11:45
 entering extended mode
  restricted \write18 enabled.
+ file:line:error style messages enabled.
  %&-line parsing enabled.
 **LebesgueBook.tex
 (./LebesgueBook.tex
@@ -16011,21 +16012,21 @@ File: umsb.fd 2013/01/14 v3.01 AMS symbols B
 
 {/usr/local/texlive/2023/texmf-var/fonts/map/pdftex/updmap/pdftex.map}] [2
 
-] [3] [4
-
 ]
 (./LebesgueBook.toc)
 \tf@toc=\write14
 \openout14 = `LebesgueBook.toc'.
 
- [5]
+ [3] [4
+
+] [5]
 \openout2 = `./introduction/introduction.aux'.
 
  (./introduction/introduction.tex [6
 
 
-] Section 1
-(./LebesgueBook.1)
+]
+Section 1 (./LebesgueBook.1)
 \openout3 = `LebesgueBook.1'.
 
 \openout4 = `LebesgueBook.Aend'.
@@ -16041,17 +16042,28 @@ File: umsb.fd 2013/01/14 v3.01 AMS symbols B
  (./LebesgueBook.eledsec1)
 \openout9 = `LebesgueBook.eledsec1'.
 
- Section 1R  (./LebesgueBook.1R)
+
+Overfull \hbox (5.2505pt too wide) in paragraph at lines 8--10
+\OT1/cmr/m/n/10 que pos-si-ble de quelques uns des nom-bres que l'on con-sid^^R
+ere an Anal-yse: int^^Segrale,
+ []
+
+Section 1R  (./LebesgueBook.1R)
 \openout10 = `LebesgueBook.1R'.
 
-
-(./LebesgueBook.eledsec1R)
+ (./LebesgueBook.eledsec1R)
 \openout11 = `LebesgueBook.eledsec1R'.
 
 
 
 *************************** PAGES ***************************
-[7] [8
+[7]
+Overfull \hbox (5.2505pt too wide) detected at line 22
+[]\OT1/cmr/m/n/10 que pos-si-ble de quelques uns des nom-bres que l'on con-sid^
+^Rere an Anal-yse: int^^Segrale,
+ []
+
+[8
 
 ] [9])
 \openout2 = `./chapter1/chapter1.aux'.
@@ -16086,13 +16098,13 @@ Package rerunfilecheck Info: File `LebesgueBook.out' has not changed.
 (rerunfilecheck)             Checksum: 9A0B230E7F59A111244B5971747A60FB;91.
  ) 
 Here is how much of TeX's memory you used:
- 28787 strings out of 476025
- 496484 string characters out of 5790017
+ 28791 strings out of 476025
+ 496528 string characters out of 5790017
  1880388 words of memory out of 5000000
- 49040 multiletter control sequences out of 15000+600000
+ 49044 multiletter control sequences out of 15000+600000
  519450 words of font info for 58 fonts, out of 8000000 for 9000
  1141 hyphenation exceptions out of 8191
- 75i,6n,77p,1016b,560s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 75i,6n,77p,1016b,563s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/local/texlive/2023/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb
 ></usr/local/texlive/2023/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx12.pfb>
 </usr/local/texlive/2023/texmf-dist/fonts/type1/public/amsfonts/cm/cmr10.pfb></
@@ -16100,7 +16112,7 @@ usr/local/texlive/2023/texmf-dist/fonts/type1/public/amsfonts/cm/cmr12.pfb></us
 r/local/texlive/2023/texmf-dist/fonts/type1/public/amsfonts/cm/cmr17.pfb></usr/
 local/texlive/2023/texmf-dist/fonts/type1/public/amsfonts/cm/cmsl10.pfb></usr/l
 ocal/texlive/2023/texmf-dist/fonts/type1/public/amsfonts/cm/cmti10.pfb>
-Output written on LebesgueBook.pdf (13 pages, 88873 bytes).
+Output written on LebesgueBook.pdf (13 pages, 90393 bytes).
 PDF statistics:
  111 PDF objects out of 1000 (max. 8388607)
  81 compressed objects within 1 object stream
