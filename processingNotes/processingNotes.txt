@@ -19,5 +19,13 @@ The source page is:  https://archive.org/details/integralelongueu00lebe
 
 
 ---------
+9 Dec 2026:  
 
+Previously used the below command to convert OCR file to tex.
+pandoc ../integralelongueu00lebe_hocr.html -f html -t latex -s -o lebesgue_hocr_test.tex
+
+Then used pdflatex lebesgue_hocr_test.tex 
+to create pdf file.  
+
+Seems reasonable conversion.
 
