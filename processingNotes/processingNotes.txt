@@ -29,3 +29,5 @@ to create pdf file.
 
 Seems reasonable conversion.
 
+
+Downloaded fr-en dictionary text file from DICT.CC website https://www.dict.cc/.
