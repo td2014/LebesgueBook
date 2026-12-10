@@ -1,0 +1,1 @@
+pandoc ../integralelongueu00lebe_hocr.html -f html -t latex -s -o lebesgue_hocr_test.tex

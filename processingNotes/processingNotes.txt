@@ -31,3 +31,10 @@ Seems reasonable conversion.
 
 
 Downloaded fr-en dictionary text file from DICT.CC website https://www.dict.cc/.
+
+---------
+10 Dec 2026:
+
+Did some script creation to process the dict file, French to English.
+
+
