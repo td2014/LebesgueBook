@@ -22,8 +22,9 @@ my $file_handle = $file->openr_utf8();
 
 # Read in line at a time
 while( my $line = $file_handle->getline() ) {
+  if($line =~ m/LR\{/) {
         print $line;
-
+  }
 # Find the French word located on a line with a LR suffix
 
 # Look up the English equivalent if it exists, otherwise leave the existing word.
