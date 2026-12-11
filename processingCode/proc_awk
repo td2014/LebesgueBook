@@ -1,1 +1,8 @@
-awk -F "\t" -f ./parse_dict ../../conversions/dictcc/test_dict.txt 
+# Split the dictcc fr-en file into french word and english translation.
+#
+temp_path=../../conversions/dictcc
+#awk -F "\t" -f ./parse_dict $temp_path/test_dict.txt > $temp_path/temp_parse.txt
+awk -F "\t" -f ./parse_dict $temp_path/cnsdgbskkm-16619675122-796589.txt > $temp_path/temp_parse.txt
+awk -F " " -f ./parse_dict2 $temp_path/temp_parse.txt > $temp_path/temp_parse_fr.txt
+awk -F ": " -f ./parse_dict3 $temp_path/temp_parse.txt > $temp_path/temp_parse_en.txt
+lam $temp_path/temp_parse_fr.txt -S " : " $temp_path/temp_parse_en.txt > $temp_path/final_fr_en_dict.txt
