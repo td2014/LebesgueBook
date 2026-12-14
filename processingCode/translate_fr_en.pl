@@ -13,19 +13,28 @@ my $dir_dict = path("../../conversions/dictcc");
 my $file_dict = $dir_dict->child("final_fr_en_dict_test.txt");
 
 # Read in the entire contents of a file
-###my $fr_en_dict = $file_dict->slurp_utf8();
+###my %fr_en_dict = $file_dict->slurp_utf8();
+my %fr_en_dict = ("fruit", "1", "car", "2");
+###use Text::CSV::Hashify;
+###$fr_en_dict = hashify($file_dict, 'primary_key');
 
 # openr_utf8() returns an IO::File object to read from
 # with a UTF-8 decoding layer
-my $file_handle_dict = $file_dict->openr_utf8();
+### my $file_handle_dict = $file_dict->openr_utf8();
 
 # Read in line at a time
-while( my $line_dict = $file_handle_dict->getline() ) {
-my @dict_split = split(/:/, $line_dict);
+###while( my $line_dict = $file_handle_dict->getline() ) {
+###my @dict_split = split(/:/, $line_dict);
 ###  if($line_dict =~ m/LR\{/) {
-         print $dict_split[0], ' = ', $dict_split[1];
+###         print $dict_split[0], ' = ', $dict_split[1];
 ####  }
-}
+###}
+
+print "the hash:\n";
+print %fr_en_dict;
+print "\n";
+print "-----\n";
+print "\n";
 
 # Load the .tex file to be processed.
 my $dir = path("../../conversions/latex_processed"); 
