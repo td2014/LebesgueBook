@@ -40,7 +40,8 @@ my @dict_split = split(/:/, $line_dict);
 
 print "the hash:\n";
 ###print $fr_en_dict{"fruit"};
-print $fr_en_dict{"(avec) "}[0];
+print $fr_en_dict{"(avec) "}[0], 'end';
+print $fr_en_dict{"(bien) "}[0], 'end';
 ###print keys %fr_en_dict;
 ###print values %fr_en_dict;
 print "\n";
