@@ -20,21 +20,32 @@ my %fr_en_dict = ("fruit", "1", "car", "2");
 
 # openr_utf8() returns an IO::File object to read from
 # with a UTF-8 decoding layer
-### my $file_handle_dict = $file_dict->openr_utf8();
+my $file_handle_dict = $file_dict->openr_utf8();
+
+# Define the dictionary hash
+###my %fr_en_dict;
 
 # Read in line at a time
-###while( my $line_dict = $file_handle_dict->getline() ) {
-###my @dict_split = split(/:/, $line_dict);
+while( my $line_dict = $file_handle_dict->getline() ) {
+my @dict_split = split(/:/, $line_dict);
 ###  if($line_dict =~ m/LR\{/) {
+         my ( $fr_en_dict, @values) = ($dict_split[0],$dict_split[1]) ;
+         $fr_en_dict{$fr_en_dict} = \@values;
+###         print %fr_en_dict;
+###         print $line_dict;
+         print "\n";
 ###         print $dict_split[0], ' = ', $dict_split[1];
-####  }
-###}
+###  }
+}
 
 print "the hash:\n";
-print %fr_en_dict;
+###print $fr_en_dict{"fruit"};
+print $fr_en_dict{"(avec) "}[0];
+###print keys %fr_en_dict;
+###print values %fr_en_dict;
 print "\n";
-print "-----\n";
-print "\n";
+###print "-----\n";
+###print "\n";
 
 # Load the .tex file to be processed.
 my $dir = path("../../conversions/latex_processed"); 
@@ -48,12 +59,12 @@ my $file = $dir->child("lebesgue_hocr_test_snip.tex");
 my $file_handle = $file->openr_utf8();
 
 # Read in line at a time
-while( my $line = $file_handle->getline() ) {
-  if($line =~ m/LR\{/) {
-        print $line;
-  }
+###while( my $line = $file_handle->getline() ) {
+###  if($line =~ m/LR\{/) {
+###        print $line;
+###  }
 # Find the French word located on a line with a LR suffix
 
 # Look up the English equivalent if it exists, otherwise leave the existing word.
 
-}
+###}
