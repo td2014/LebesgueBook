@@ -40,10 +40,10 @@ while( my $line_dict = $file_handle_dict->getline() ) {
     $fr_en_dict{$fr_en_dict} = \@values;
 }
 
-print "the hash:\n";
-print $fr_en_dict{"(avec)"}[0], 'End', "\n";
-print $fr_en_dict{"(bien)"}[0], 'End', "\n";
-print "\n";
+###print "the hash:\n";
+###print $fr_en_dict{"(avec)"}[0], 'End', "\n";
+###print $fr_en_dict{"(bien)"}[0], 'End', "\n";
+###print "\n";
 
 # Load the .tex file to be translated.
 my $dir = path("../../conversions/latex_processed"); 
@@ -84,6 +84,9 @@ while( my $line = $file_handle->getline() ) {
 
 # Look up the English equivalent if it exists, otherwise leave the existing word.
 
-
+  }
+  else # line to be echoed with no processing if not a word to be translated.
+  {
+       print $line;
   }
 }
