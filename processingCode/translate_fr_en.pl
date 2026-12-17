@@ -78,15 +78,19 @@ while( my $line = $file_handle->getline() ) {
  
 
 # Find the French word located on a line with a LR suffix
-
-        print "English translation:\n";
-        print $fr_en_dict{$sub_line}[0], "\n";
-
 # Look up the English equivalent if it exists, otherwise leave the existing word.
 
-  }
-  else # line to be echoed with no processing if not a word to be translated.
-  {
+        if( exists($fr_en_dict{$sub_line})  ) {
+            print "English translation:\n";
+            print $fr_en_dict{$sub_line}[0], "\n";
+        } else {
+            print "no change\n";
+###            print $line;
+        } 
+
+    }
+    else # line to be echoed with no processing if not a word to be translated.
+    {
        print $line;
-  }
+    }
 }
