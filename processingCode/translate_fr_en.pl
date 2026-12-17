@@ -64,9 +64,23 @@ while( my $line = $file_handle->getline() ) {
   if($line =~ m/LR\{/g) {
         print $line;
         my $sub_line = substr $line, pos($line), -2; 
-        print $sub_line, "End\n"; 
+        print $sub_line, "End\n";
+
+# Remove whitespace, periods, commas, closing braces
+
+        $sub_line =~ s/\s+//;
+        $sub_line =~ s/\.+//;
+        $sub_line =~ s/\,+//;
+###        $sub_line =~ s/\}+//;
+
+        print "Post clean:\n";
+        print $sub_line, "End\n";
+ 
 
 # Find the French word located on a line with a LR suffix
+
+        print "English translation:\n";
+        print $fr_en_dict{$sub_line}[0], "\n";
 
 # Look up the English equivalent if it exists, otherwise leave the existing word.
 
