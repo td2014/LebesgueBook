@@ -40,11 +40,6 @@ while( my $line_dict = $file_handle_dict->getline() ) {
     $fr_en_dict{$fr_en_dict} = \@values;
 }
 
-###print "the hash:\n";
-###print $fr_en_dict{"(avec)"}[0], 'End', "\n";
-###print $fr_en_dict{"(bien)"}[0], 'End', "\n";
-###print "\n";
-
 # Load the .tex file to be translated.
 my $dir = path("../../conversions/latex_processed"); 
 my $file = $dir->child("lebesgue_hocr_test_snip.tex");
@@ -57,14 +52,12 @@ my $file_out = $dir->child("lebesgue_hocr_test_snip_translated.tex");
 my $file_handle = $file->openr_utf8();
 
 # open file to write translation
-### my $file_handle_out = $file_out->openw_utf8();
+open( file_out_handle, '>', $file_out ) or die "Could not open file: $!"; 
 
 # Read in line at a time
 while( my $line = $file_handle->getline() ) {
-  if($line =~ m/LR\{/g) {
-        print $line;
+    if($line =~ m/LR\{/g) {
         my $sub_line = substr $line, pos($line), -2; 
-        print $sub_line, "End\n";
 
 # Remove whitespace, periods, commas, closing braces
 
@@ -73,24 +66,24 @@ while( my $line = $file_handle->getline() ) {
         $sub_line =~ s/\,+//;
 ###        $sub_line =~ s/\}+//;
 
-        print "Post clean:\n";
-        print $sub_line, "End\n";
- 
-
 # Find the French word located on a line with a LR suffix
 # Look up the English equivalent if it exists, otherwise leave the existing word.
 
         if( exists($fr_en_dict{$sub_line})  ) {
-            print "English translation:\n";
-            print $fr_en_dict{$sub_line}[0], "\n";
+            print file_out_handle $fr_en_dict{$sub_line}[0], "\n";
         } else {
-            print "no change\n";
-###            print $line;
+            print file_out_handle $line, "\n";
         } 
 
     }
     else # line to be echoed with no processing if not a word to be translated.
     {
-       print $line;
+       print file_out_handle $line;
     }
 }
+
+close( file_out_handle );
+
+#
+# End of code
+#
