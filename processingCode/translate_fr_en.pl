@@ -72,7 +72,7 @@ while( my $line = $file_handle->getline() ) {
         if( exists($fr_en_dict{$sub_line})  ) {
             print file_out_handle $fr_en_dict{$sub_line}[0], "\n";
         } else {
-            print file_out_handle $line, "\n";
+            print file_out_handle $line;
         } 
 
     }
