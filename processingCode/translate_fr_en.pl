@@ -42,10 +42,10 @@ while( my $line_dict = $file_handle_dict->getline() ) {
 
 # Load the .tex file to be translated.
 my $dir = path("../../conversions/latex_processed"); 
-my $file = $dir->child("lebesgue_hocr_test_snip.tex");
+my $file = $dir->child("lebesgue_hocr_test_bigsnip.tex");
 
 # Open .tex file that is the output.
-my $file_out = $dir->child("lebesgue_hocr_test_snip_translated.tex"); 
+my $file_out = $dir->child("lebesgue_hocr_test_bigsnip_translated.tex"); 
 
 # openr_utf8() returns an IO::File object to read from
 # with a UTF-8 decoding layer
@@ -74,15 +74,15 @@ while( my $line = $file_handle->getline() ) {
         $sub_line =~ s/\.+//;
         print "period at end of line detected \n";
         $period_flag=1;
-        print $sub_line;
+        print $sub_line, "\n";
     }
 
 # comma
     if ( $sub_line =~ /\,+$/ ) {
         $sub_line =~ s/\,+//;
-        print "comma detected at end of line \n";
+        print "comma at end of line detected \n";
         $comma_flag=1;
-        print $sub_line;
+        print $sub_line, "\n";
     }
 ###        $sub_line =~ s/\}+//;
 
