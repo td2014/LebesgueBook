@@ -10,7 +10,7 @@ use autodie; # die if problem reading or writing a file
 
 # Load up the dictionary file into a hash
 my $dir_dict = path("../../conversions/dictcc");
-my $file_dict = $dir_dict->child("final_fr_en_dict_test.txt");
+my $file_dict = $dir_dict->child("final_fr_en_dict.txt");
 
 # openr_utf8() returns an IO::File object to read from
 # with a UTF-8 decoding layer
