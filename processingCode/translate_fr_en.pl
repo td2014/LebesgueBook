@@ -42,10 +42,10 @@ while( my $line_dict = $file_handle_dict->getline() ) {
 
 # Load the .tex file to be translated.
 my $dir = path("../../conversions/latex_processed"); 
-my $file = $dir->child("lebesgue_hocr_test.tex");
+my $file = $dir->child("lebesgue_hocr_test_snip.tex");
 
 # Open .tex file that is the output.
-my $file_out = $dir->child("lebesgue_hocr_test_translated.tex"); 
+my $file_out = $dir->child("lebesgue_hocr_test_snip_translated.tex"); 
 
 # openr_utf8() returns an IO::File object to read from
 # with a UTF-8 decoding layer
@@ -54,6 +54,7 @@ my $file_handle = $file->openr_utf8();
 # open file to write translation
 open( file_out_handle, '>', $file_out ) or die "Could not open file: $!"; 
 
+
 # Read in line at a time
 while( my $line = $file_handle->getline() ) {
     if($line =~ m/LR\{/g) {
@@ -61,16 +62,42 @@ while( my $line = $file_handle->getline() ) {
 
 # Remove whitespace, periods, commas, closing braces
 
+    my $period_flag = 0;
+    my $comma_flag = 0;
+
+# whitespace
         $sub_line =~ s/\s+//;
+
+
+# period
+    if ( $sub_line =~ /\.+$/ ) {
         $sub_line =~ s/\.+//;
+        print "period at end of line detected \n";
+        $period_flag=1;
+        print $sub_line;
+    }
+
+# comma
+    if ( $sub_line =~ /\,+$/ ) {
         $sub_line =~ s/\,+//;
+        print "comma detected at end of line \n";
+        $comma_flag=1;
+        print $sub_line;
+    }
 ###        $sub_line =~ s/\}+//;
 
 # Find the French word located on a line with a LR suffix
 # Look up the English equivalent if it exists, otherwise leave the existing word.
 
         if( exists($fr_en_dict{$sub_line})  ) {
-            print file_out_handle $fr_en_dict{$sub_line}[0], "\n";
+            print file_out_handle $fr_en_dict{$sub_line}[0];
+            if ( $period_flag==1 ) {
+            print file_out_handle ".";
+            }
+            if ( $comma_flag==1 ) {
+            print file_out_handle ",";
+            }
+            print file_out_handle "\n";
         } else {
             print file_out_handle $line;
         } 
