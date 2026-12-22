@@ -42,10 +42,10 @@ while( my $line_dict = $file_handle_dict->getline() ) {
 
 # Load the .tex file to be translated.
 my $dir = path("../../conversions/latex_processed"); 
-my $file = $dir->child("lebesgue_hocr_test_snip.tex");
+my $file = $dir->child("lebesgue_hocr_test.tex");
 
 # Open .tex file that is the output.
-my $file_out = $dir->child("lebesgue_hocr_test_snip_translated.tex"); 
+my $file_out = $dir->child("lebesgue_hocr_test_translated.tex"); 
 
 # openr_utf8() returns an IO::File object to read from
 # with a UTF-8 decoding layer
