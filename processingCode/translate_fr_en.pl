@@ -1,4 +1,8 @@
-#!/usr/bin/perl
+#!/usr/bin/perl -CSDA
+# The option -CSDA treats input and output as UTF-8.
+# from:
+# https://blog.ostermiller.org/perl-wide-character-in-print/?unapproved=12114&moderation-hash=f9f5fff5be679db6106cd78fa2335dd6#comment-12114
+#
 
 # This will read in the tex file and translate 
 
@@ -52,8 +56,8 @@ my $file_out = $dir->child("lebesgue_hocr_test_bigsnip_translated.tex");
 my $file_handle = $file->openr_utf8();
 
 # open file to write translation
-open( file_out_handle, '>', $file_out ) or die "Could not open file: $!"; 
-
+open( file_out_handle, ">:encoding(UTF-8)", $file_out ) or die "Could not open file: $!"; 
+### binmode(file_out_handle, "encoding(UTF-8)");
 
 # Read in line at a time
 while( my $line = $file_handle->getline() ) {
