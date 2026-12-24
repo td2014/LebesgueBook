@@ -54,7 +54,7 @@ open(my $file_out_handle, ">", $file_out ) or die "Could not open file: $!";
 
 # Read in line at a time
 while( my $line = $file_handle->getline() ) {
-    if($line =~ m/LR\{/g) {
+    if($line =~ /LR\{/g ) {
         my $sub_line = substr $line, pos($line), -2; 
 
 # Remove whitespace, periods, commas, closing braces
