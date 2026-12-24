@@ -14,11 +14,8 @@ use autodie; # die if problem reading or writing a file
 
 # Load up the dictionary file into a hash
 my $dir_dict = path("../../conversions/dictcc");
-my $file_dict = $dir_dict->child("final_fr_en_dict.txt");
-
-# openr_utf8() returns an IO::File object to read from
-# with a UTF-8 decoding layer
-my $file_handle_dict = $file_dict->openr_utf8();
+my $file_dict = $dir_dict->child("final_fr_en_dict_test.txt");
+open(my $file_handle_dict, "<", $file_dict ) or die "Could not open file: $!"; 
 
 # Define the dictionary hash
 my %fr_en_dict;
@@ -44,20 +41,16 @@ while( my $line_dict = $file_handle_dict->getline() ) {
     $fr_en_dict{$fr_en_dict} = \@values;
 }
 
+close ( $file_handle_dict);
+
 # Load the .tex file to be translated.
 my $dir = path("../../conversions/latex_processed"); 
 my $file = $dir->child("lebesgue_hocr_test_bigsnip.tex");
+open(my $file_handle, "<", $file ) or die "Could not open file: $!"; 
 
 # Open .tex file that is the output.
 my $file_out = $dir->child("lebesgue_hocr_test_bigsnip_translated.tex"); 
-
-# openr_utf8() returns an IO::File object to read from
-# with a UTF-8 decoding layer
-my $file_handle = $file->openr_utf8();
-
-# open file to write translation
-open( file_out_handle, ">:encoding(UTF-8)", $file_out ) or die "Could not open file: $!"; 
-### binmode(file_out_handle, "encoding(UTF-8)");
+open(my $file_out_handle, ">", $file_out ) or die "Could not open file: $!"; 
 
 # Read in line at a time
 while( my $line = $file_handle->getline() ) {
@@ -94,26 +87,27 @@ while( my $line = $file_handle->getline() ) {
 # Look up the English equivalent if it exists, otherwise leave the existing word.
 
         if( exists($fr_en_dict{$sub_line})  ) {
-            print file_out_handle $fr_en_dict{$sub_line}[0];
+            print $file_out_handle $fr_en_dict{$sub_line}[0];
             if ( $period_flag==1 ) {
-            print file_out_handle ".";
+            print $file_out_handle ".";
             }
             if ( $comma_flag==1 ) {
-            print file_out_handle ",";
+            print $file_out_handle ",";
             }
-            print file_out_handle "\n";
+            print $file_out_handle "\n";
         } else {
-            print file_out_handle $line;
+            print $file_out_handle $line;
         } 
 
     }
     else # line to be echoed with no processing if not a word to be translated.
     {
-       print file_out_handle $line;
+       print $file_out_handle $line;
     }
 }
 
-close( file_out_handle );
+close( $file_handle );
+close( $file_out_handle );
 
 #
 # End of code
