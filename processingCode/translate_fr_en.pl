@@ -14,7 +14,7 @@ use autodie; # die if problem reading or writing a file
 
 # Load up the dictionary file into a hash
 my $dir_dict = path("../../conversions/dictcc");
-my $file_dict = $dir_dict->child("final_fr_en_dict_test.txt");
+my $file_dict = $dir_dict->child("final_fr_en_dict.txt");
 open(my $file_handle_dict, "<", $file_dict ) or die "Could not open file: $!"; 
 
 # Define the dictionary hash
