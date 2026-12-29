@@ -56,6 +56,7 @@ open(my $file_out_handle, ">", $file_out ) or die "Could not open file: $!";
 while( my $line = $file_handle->getline() ) {
     if($line =~ /LR\{/g ) {
         my $sub_line = substr $line, pos($line), -2; 
+        my $line_prefix = substr $line, 0, pos($line);
 
 # Remove whitespace, periods, commas, closing braces
 
@@ -69,17 +70,17 @@ while( my $line = $file_handle->getline() ) {
 # period
     if ( $sub_line =~ /\.+$/ ) {
         $sub_line =~ s/\.+//;
-        print "period at end of line detected \n";
+###        print "period at end of line detected \n";
         $period_flag=1;
-        print $sub_line, "\n";
+###        print $sub_line, "\n";
     }
 
 # comma
     if ( $sub_line =~ /\,+$/ ) {
         $sub_line =~ s/\,+//;
-        print "comma at end of line detected \n";
+###        print "comma at end of line detected \n";
         $comma_flag=1;
-        print $sub_line, "\n";
+###        print $sub_line, "\n";
     }
 ###        $sub_line =~ s/\}+//;
 
@@ -87,14 +88,14 @@ while( my $line = $file_handle->getline() ) {
 # Look up the English equivalent if it exists, otherwise leave the existing word.
 
         if( exists($fr_en_dict{$sub_line})  ) {
-            print $file_out_handle $fr_en_dict{$sub_line}[0];
+            print $file_out_handle $line_prefix, $fr_en_dict{$sub_line}[0];
             if ( $period_flag==1 ) {
             print $file_out_handle ".";
             }
             if ( $comma_flag==1 ) {
             print $file_out_handle ",";
             }
-            print $file_out_handle "\n";
+            print $file_out_handle " }\n";
         } else {
             print $file_out_handle $line;
         } 
