@@ -82,6 +82,11 @@ while( my $line = $file_handle->getline() ) {
         $comma_flag=1;
 ###        print $sub_line, "\n";
     }
+
+    if ( $line =~ /\}\s\}$/ ) {
+        print "two closing braces with space in between detected: ", $line, "\n";
+    } 
+
 ###        $sub_line =~ s/\}+//;
 
 # Find the French word located on a line with a LR suffix
