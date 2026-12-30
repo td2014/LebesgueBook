@@ -45,49 +45,55 @@ close ( $file_handle_dict);
 
 # Load the .tex file to be translated.
 my $dir = path("../../conversions/latex_processed"); 
-my $file = $dir->child("lebesgue_hocr_test_bigsnip.tex");
+my $file = $dir->child("lebesgue_hocr_test_snip.tex");
 open(my $file_handle, "<", $file ) or die "Could not open file: $!"; 
 
 # Open .tex file that is the output.
-my $file_out = $dir->child("lebesgue_hocr_test_bigsnip_translated.tex"); 
+my $file_out = $dir->child("lebesgue_hocr_test_snip_translated.tex"); 
 open(my $file_out_handle, ">", $file_out ) or die "Could not open file: $!"; 
 
 # Read in line at a time
 while( my $line = $file_handle->getline() ) {
     if($line =~ /LR\{/g ) {
-        my $sub_line = substr $line, pos($line), -2; 
+
+# Where is end of word.
+
+        my $backoff = -2;
+
+# closing brace-space-closing brace
+    
+        if ( $line =~ /\}\s\}$/ ) {
+            print "two closing braces with space in between detected: ", $line, "\n";
+            $backoff = -4;
+        } 
+
+        my $sub_line = substr $line, pos($line), $backoff; 
         my $line_prefix = substr $line, 0, pos($line);
 
 # Remove whitespace, periods, commas, closing braces
 
-    my $period_flag = 0;
-    my $comma_flag = 0;
+        my $period_flag = 0;
+        my $comma_flag = 0;
 
 # whitespace
         $sub_line =~ s/\s+//;
 
-
 # period
-    if ( $sub_line =~ /\.+$/ ) {
-        $sub_line =~ s/\.+//;
+        if ( $sub_line =~ /\.+$/ ) {
+            $sub_line =~ s/\.+//;
 ###        print "period at end of line detected \n";
-        $period_flag=1;
+            $period_flag=1;
 ###        print $sub_line, "\n";
-    }
+        }
 
 # comma
-    if ( $sub_line =~ /\,+$/ ) {
-        $sub_line =~ s/\,+//;
+        if ( $sub_line =~ /\,+$/ ) {
+            $sub_line =~ s/\,+//;
 ###        print "comma at end of line detected \n";
-        $comma_flag=1;
+            $comma_flag=1;
 ###        print $sub_line, "\n";
-    }
+        }
 
-    if ( $line =~ /\}\s\}$/ ) {
-        print "two closing braces with space in between detected: ", $line, "\n";
-    } 
-
-###        $sub_line =~ s/\}+//;
 
 # Find the French word located on a line with a LR suffix
 # Look up the English equivalent if it exists, otherwise leave the existing word.
