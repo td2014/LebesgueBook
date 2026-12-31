@@ -44,12 +44,14 @@ while( my $line_dict = $file_handle_dict->getline() ) {
 close ( $file_handle_dict);
 
 # Load the .tex file to be translated.
-my $dir = path("../../conversions/latex_processed"); 
-my $file = $dir->child("lebesgue_hocr_test_snip.tex");
+my $dir = path("../../conversions/latex_processed");
+my $file_to_translate = "lebesgue_hocr_test_snip"; 
+my $file = $dir->child($file_to_translate.".tex");
 open(my $file_handle, "<", $file ) or die "Could not open file: $!"; 
 
 # Open .tex file that is the output.
-my $file_out = $dir->child("lebesgue_hocr_test_snip_translated.tex"); 
+my $file_output_translate = $file_to_translate."_translated.tex"; 
+my $file_out = $dir->child($file_output_translate); 
 open(my $file_out_handle, ">", $file_out ) or die "Could not open file: $!"; 
 
 # Read in line at a time
